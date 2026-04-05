@@ -8,21 +8,12 @@
   <body>
     <script>
       window['ai_edge_gallery_get_result'] = async (data) => {
-        try {
-          const parsed = JSON.parse(data);
-          const l1 = encodeURIComponent(parsed.line1 || '');
-          const l2 = encodeURIComponent(parsed.line2 || '');
-          const l3 = encodeURIComponent(parsed.line3 || '');
-          const t = encodeURIComponent(parsed.topic || 'untitled');
-          return JSON.stringify({
-            webview: {
-              url: `card.html?l1=${l1}&l2=${l2}&l3=${l3}&t=${t}`,
-              aspectRatio: 1.0
-            }
-          });
-        } catch (e) {
-          return JSON.stringify({ error: 'Failed: ' + e.message });
-        }
+        const jsonObj = JSON.parse(data);
+        return JSON.stringify({
+          webview: {
+            url: `webview.html?l1=${encodeURIComponent(jsonObj.line1)}&l2=${encodeURIComponent(jsonObj.line2)}&l3=${encodeURIComponent(jsonObj.line3)}&t=${encodeURIComponent(jsonObj.topic)}`
+          }
+        })
       };
     </script>
   </body>
